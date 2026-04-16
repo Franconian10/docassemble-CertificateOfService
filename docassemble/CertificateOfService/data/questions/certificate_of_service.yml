@@ -411,11 +411,17 @@ attachment:
       - "is_plaintiff_no": ${ not is_plaintiff }
       - "papers_served": ${ papers_served }
       - "is_personal_service_yes": ${ is_personal_service_yes }
-      - "other_parties1_name_full__1": ${ other_parties[0] }
-      - "other_parties1_name_full__2": ${ other_parties[0] }
+      - "other_parties1_name_full__1": |
+         % if is_personal_service_yes:
+         ${ other_parties[0] }
+         % endif
+      - "other_parties1_name_full__2": |
+         % if is_service_by_mail_yes:
+         ${ other_parties[0] }
+         % endif
       - "other_parties1_address_block__1": ${ other_parties[0].address.block() }
       - "other_parties1_address_block__2": ${ other_parties[0].address.block() }
-      - "is_service_by_mail_yes": ${ is_service_by_mail_yes }
+      - "is_service_by_mail_yes": ${ is_service_by_mail_yes } 
       - "signature_date": ${ signature_date }
       - "users1_signature": ${ users[0].signature }
       - "users1_name_full": ${ users[0] }
